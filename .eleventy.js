@@ -1,11 +1,17 @@
 import markdownIt from 'markdown-it';
 import markdownItAnchor from 'markdown-it-anchor';
 import markdownItContainer from 'markdown-it-container';
-import {DateTime} from 'luxon';
 import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
 import {rssPlugin as pluginRss} from '@11ty/eleventy-plugin-rss';
 import pluginTOC from 'eleventy-plugin-toc';
 import {eleventyImageTransformPlugin} from '@11ty/eleventy-img';
+
+const dateFormatter = new Intl.DateTimeFormat(['en-US', 'en'], {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
 export default function (eleventyConfig) {
   eleventyConfig.setServerOptions({
@@ -43,11 +49,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addNunjucksGlobal('currentYear', new Date().getFullYear());
 
   eleventyConfig.addFilter('asPostDate', (date) => {
-    return DateTime.fromJSDate(date).toLocaleString(DateTime.DATE_MED);
+    return dateFormatter.format(new Date(date));
   });
 
   eleventyConfig.addFilter('isoDate', (date) => {
-    return DateTime.fromJSDate(date).toISODate();
+    return new Date(date).toISOString().slice(0, 10);
   });
 
   eleventyConfig.addFilter('limit', (arr, limit) => arr.slice(0, limit));
