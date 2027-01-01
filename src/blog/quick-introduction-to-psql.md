@@ -4,6 +4,7 @@ date: 2027-01-01
 topics:
   - database
   - Docker
+  - tooling
 description: Learn the basics of psql, PostgreSQL's command-line tool. Explore how to connect to a database, understand its structure, and debug permission issues.
 keywords:
   - psql
