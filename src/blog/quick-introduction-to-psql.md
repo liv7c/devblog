@@ -4,7 +4,7 @@ date: 2027-01-01
 topics:
   - database
   - Docker
-description: Learn the basics of psql, PostgreSQL's command-line tool. Explore how to connect to a database, understand its structure and debug permission issues.
+description: Learn the basics of psql, PostgreSQL's command-line tool. Explore how to connect to a database, understand its structure, and debug permission issues.
 keywords:
   - psql
   - PostgreSQL
@@ -12,7 +12,7 @@ keywords:
 ---
 
 `psql` is PostgreSQL’s official terminal-based frontend. With `psql`, you can run SQL commands against a database, explore its tables, permissions, indexes, and many other things. It is a quick way to interact with, explore, and sometimes debug a database via the command-line interface.
-In this post, we’ll explore how to connect to a PostgreSQL instance with `psql`, how to connect with different database users, and a few of the main `psql` commands. By the end of the article, you’ll have the basics of `psql` to start using it in your everyday tasks.
+In this post, we’ll explore how to connect to a PostgreSQL instance with `psql`, how to connect with different database users, and a few of the main `psql` commands. We'll look at a permission issue example and how to debug it with the help of `psql`. By the end of the article, you’ll have the basics of `psql` to start using it in your everyday tasks.
 
 ## Install and start the example project
 
@@ -214,7 +214,7 @@ Our database user `demo_reader` doesn’t have permission to read the `books` ta
 
 It shows a table with empty columns, indicating that only default permissions apply. By default, only the table owner has access to a table. Superusers bypass permission checks. In our case, `demo_reader` neither created those tables nor is a superuser. Thus, we need to grant it permissions explicitly to fix the issue.
 
-Let’s see what happens when we explicitly grant `SELECT` access to the `books` table to our demo reader. First, switch to the `postgres` user again (demo_reader cannot grant itself more privileges):
+Let’s see what happens when we explicitly grant `SELECT` access to the `books` table to our demo reader. First, switch to the `postgres` user again (`demo_reader` cannot grant itself more privileges):
 
 ```sh
 \c - postgres
